@@ -1,4 +1,4 @@
-const { Sequelize } = require('sequelize');
+const { Sequelize } = require('sequelize');  //Sequelize orm library to interact with SQL databases
 require('dotenv').config();
 
 const sequelize = new Sequelize(

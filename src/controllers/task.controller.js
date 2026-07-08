@@ -1,6 +1,6 @@
 const Task = require('../models/task.model');
 
-// Crear tarea
+
 const createTask = async (req, res) => {
   try {
     const { title, description, projectId } = req.body;
@@ -16,10 +16,10 @@ const createTask = async (req, res) => {
   }
 };
 
-// Listar tareas del usuario (con filtro opcional por status o proyecto)
+// list tasks with optional filter
 const getTasks = async (req, res) => {
   try {
-    const { status, projectId } = req.query; // vienen como ?status=pending&projectId=1
+    const { status, projectId } = req.query;// req.query contains values from the URL after the ? exemple: ?status=pending&projectId=1
 
     const where = { userId: req.user.id };
     if (status) where.status = status;
@@ -32,7 +32,7 @@ const getTasks = async (req, res) => {
   }
 };
 
-// Actualizar tarea (título, descripción, estado)
+
 const updateTask = async (req, res) => {
   try {
     const { id } = req.params;
@@ -50,7 +50,7 @@ const updateTask = async (req, res) => {
   }
 };
 
-// Borrar tarea
+
 const deleteTask = async (req, res) => {
   try {
     const { id } = req.params;

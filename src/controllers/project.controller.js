@@ -1,6 +1,6 @@
 const Project = require('../models/project.model');
 
-// Crear proyecto
+
 const createProject = async (req, res) => {
   try {
     const { name } = req.body;
@@ -14,11 +14,11 @@ const createProject = async (req, res) => {
   }
 };
 
-// Listar proyectos del usuario logueado
+
 const getProjects = async (req, res) => {
   try {
     const projects = await Project.findAll({
-      where: { userId: req.user.id },
+      where: { userId: req.user.id }, // list based on the logged user
     });
     res.json(projects);
   } catch (error) {
@@ -26,7 +26,7 @@ const getProjects = async (req, res) => {
   }
 };
 
-// Borrar proyecto
+
 const deleteProject = async (req, res) => {
   try {
     const { id } = req.params;

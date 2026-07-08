@@ -2,18 +2,18 @@ const bcrypt = require('bcrypt');
 const jwt = require('jsonwebtoken');
 const User = require('../models/user.model');
 
-// Registro de usuario nuevo
+
 const register = async (req, res) => {
   try {
     const { name, email, password } = req.body;
 
-    // Comprobar que no exista ya ese email
+
     const existingUser = await User.findOne({ where: { email } });
     if (existingUser) {
       return res.status(400).json({ error: 'Ese email ya está registrado' });
     }
 
-    // Encriptar la contraseña antes de guardarla
+    
     const hashedPassword = await bcrypt.hash(password, 10);
 
     const user = await User.create({
@@ -31,7 +31,7 @@ const register = async (req, res) => {
   }
 };
 
-// Login de usuario existente
+
 const login = async (req, res) => {
   try {
     const { email, password } = req.body;
@@ -41,13 +41,13 @@ const login = async (req, res) => {
       return res.status(400).json({ error: 'Credenciales incorrectas' });
     }
 
-    // Comparar la contraseña enviada con la encriptada guardada
+
     const validPassword = await bcrypt.compare(password, user.password);
     if (!validPassword) {
       return res.status(400).json({ error: 'Credenciales incorrectas' });
     }
 
-    // Crear el token JWT
+    // JWT creation for user 
     const token = jwt.sign(
       { id: user.id, email: user.email },
       process.env.JWT_SECRET,

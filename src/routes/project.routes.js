@@ -7,7 +7,7 @@ const {
   deleteProject,
 } = require('../controllers/project.controller');
 
-router.use(authMiddleware); // todas las rutas de aquí abajo requieren estar logueado
+router.use(authMiddleware); // to use those routes use have to be logged in 
 
 router.post('/', createProject);
 router.get('/', getProjects);

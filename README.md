@@ -1,4 +1,4 @@
-# Task Manager - Backend
+# TaskFlow - Backend
 
 API REST para gestión de tareas y proyectos, con autenticación JWT.
 
@@ -44,7 +44,7 @@ npm install
 Crea un archivo `.env` con:
 
 PORT=4000
-DB_NAME=taskmanager
+DB_NAME=taskflow
 DB_USER=postgres
 DB_PASSWORD=postgres
 DB_HOST=localhost

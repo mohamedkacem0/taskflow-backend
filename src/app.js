@@ -32,8 +32,16 @@ app.get('/api/perfil', authMiddleware, (req, res) => {
 
 const PORT = process.env.PORT || 4000;
 
-sequelize.sync({ alter: true }).then(() => {
-  app.listen(PORT, () => {
-    console.log(` Servidor corriendo en http://localhost:${PORT}`);
+// sync() only creates missing tables. { alter: true } added a new duplicate
+// unique constraint on Users.email at every restart.
+sequelize
+  .sync()
+  .then(() => {
+    app.listen(PORT, () => {
+      console.log(` Servidor corriendo en http://localhost:${PORT}`);
+    });
+  })
+  .catch((error) => {
+    console.error('No se pudo conectar a la base de datos:', error.message);
+    process.exit(1);
   });
-});

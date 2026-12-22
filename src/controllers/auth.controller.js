@@ -5,8 +5,10 @@ const User = require('../models/user.model');
 
 const register = async (req, res) => {
   try {
-    const { name, email, password } = req.body;
-
+    const { name, email, password } = req.body || {};
+    if (!name || !email || !password) {
+      return res.status(400).json({ error: 'Nombre, email y contraseña son obligatorios' });
+    }
 
     const existingUser = await User.findOne({ where: { email } });
     if (existingUser) {
@@ -34,7 +36,10 @@ const register = async (req, res) => {
 
 const login = async (req, res) => {
   try {
-    const { email, password } = req.body;
+    const { email, password } = req.body || {};
+    if (!email || !password) {
+      return res.status(400).json({ error: 'Email y contraseña son obligatorios' });
+    }
 
     const user = await User.findOne({ where: { email } });
     if (!user) {

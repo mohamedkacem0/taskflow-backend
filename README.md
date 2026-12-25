@@ -36,8 +36,8 @@ API REST para gestión de tareas y proyectos, con autenticación JWT.
 ## Instalación local
 
 bash
-git clone https://github.com/mohamedkacem0/taskmanager-backend.git
-cd taskmanager-backend
+git clone https://github.com/mohamedkacem0/taskflow-backend.git
+cd taskflow-backend
 npm install
 
 
@@ -48,7 +48,7 @@ DB_NAME=taskflow
 DB_USER=postgres
 DB_PASSWORD=postgres
 DB_HOST=localhost
-JWT_SECRET=6445361aa4ac550292f61d43420cf7cde34e47a2eede41b83c1deb250412d10044309746a156e7c11f15ff429dc4dc5fa0014701ea6ff1dd524e749c83a6f0e3
+JWT_SECRET=pon_aqui_una_clave_larga_y_aleatoria
 
 
 bash

@@ -3,7 +3,10 @@ const Project = require('../models/project.model');
 
 const createProject = async (req, res) => {
   try {
-    const { name } = req.body;
+    const { name } = req.body || {};
+    if (typeof name !== 'string' || !name.trim()) {
+      return res.status(400).json({ error: 'El nombre del proyecto es obligatorio' });
+    }
     const project = await Project.create({
       name,
       userId: req.user.id, // viene del token, gracias al middleware
@@ -19,6 +22,7 @@ const getProjects = async (req, res) => {
   try {
     const projects = await Project.findAll({
       where: { userId: req.user.id }, // list based on the logged user
+      order: [['id', 'ASC']],
     });
     res.json(projects);
   } catch (error) {

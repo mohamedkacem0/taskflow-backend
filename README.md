@@ -2,6 +2,8 @@
 
 API REST para gestionar proyectos y tareas, con autenticación JWT. Cada usuario solo puede ver y modificar sus propios datos.
 
+Portfolio: https://mohamed-hadj-kacem.vercel.app
+
 ## Demo en vivo
 - Frontend: https://taskmanager-frontend-pearl.vercel.app
 - API: https://taskmanager-backend-0v26.onrender.com
